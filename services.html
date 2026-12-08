@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Master Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 
   <!-- Theme Initialization Script (Prevents FOUC) -->
   <script>
@@ -314,6 +314,9 @@
   <!-- Background Grid -->
   <div class="bg-grid-overlay" aria-hidden="true"></div>
 
+  <!-- Global Fixed Spatial 3D Background Canvas (z-index: 0) -->
+  <canvas id="spatialBgCanvas" class="spatial-bg-canvas" aria-hidden="true"></canvas>
+
   <!-- ==========================================================================
        SITE HEADER
        ========================================================================== -->
@@ -435,11 +438,21 @@
          SECTION 2: HERO SECTION (Impactful Two-Column Layout)
          ========================================================================== -->
     <section class="services-hero">
+      <!-- Interactive 3D Three.js Centerpiece Backdrop -->
+      <div class="hero-3d-backdrop" aria-hidden="true">
+        <canvas id="hero3dCanvas"></canvas>
+      </div>
       <div class="container">
         <div class="services-hero-grid">
           
           <!-- Left Column: Value Proposition & CTAs -->
           <div class="services-hero-left">
+            <div class="hero-badge-wrap">
+              <button type="button" class="motion-control-btn" id="toggle3dMotionBtn" aria-label="Pause 3D animations" title="Pause or resume 3D animations">
+                <span class="motion-dot" aria-hidden="true"></span>
+                <span class="motion-label">Pause 3D</span>
+              </button>
+            </div>
             <div class="hero-eyebrow-badge">
               <span class="pulse-dot"></span>
               YOUR COMPLETE DIGITAL GROWTH PARTNER
@@ -502,7 +515,7 @@
 
           <!-- Right Column: Premium Floating Digital Growth Dashboard -->
           <div class="services-hero-right">
-            <div class="hero-growth-dashboard" aria-label="Live Growth Engine Dashboard Preview">
+            <div class="hero-growth-dashboard hero-3d-stage" aria-label="Live Growth Engine Dashboard Preview">
               
               <!-- Window Bar Header -->
               <div class="dash-window-header">
@@ -762,7 +775,7 @@
 
         <!-- 8 Core Service Cards Grid -->
         <div class="services-grid-wrapper">
-          <div class="services-grid">
+          <div class="services-grid bento-grid-3d">
 
             <!-- Service 01 — Business Automation -->
             <article class="service-card" data-category="automation-crm" id="service-automation">
@@ -1589,7 +1602,26 @@
           </p>
         </div>
 
-        <div class="process-grid-4">
+        <div class="story-3d-layout">
+          <!-- Scroll-Driven 3D Storytelling Core -->
+          <aside class="story-3d-stage" id="story3dStage" aria-label="Interactive 3D Growth Core">
+            <div class="story-3d-header">
+              <span class="story-3d-pill">3D GROWTH ENGINE</span>
+              <span class="story-3d-phase" id="story3dPhaseLabel">01 / ATTRACT</span>
+            </div>
+            <div class="story-3d-canvas-wrap">
+              <canvas id="story3dCanvas" aria-hidden="true"></canvas>
+              <div class="story-3d-rings" aria-hidden="true">
+                <span class="orbit-ring ring-1"></span>
+                <span class="orbit-ring ring-2"></span>
+              </div>
+            </div>
+            <div class="story-3d-caption" id="story3dCaption">
+              <strong>Attract:</strong> Multi-channel ad &amp; SEO signals feeding into your central conversion core.
+            </div>
+          </aside>
+
+          <div class="process-grid-4">
           
           <!-- Step 01 -->
           <div class="process-card-item">
@@ -1627,6 +1659,7 @@
             </p>
           </div>
 
+          </div>
         </div>
 
       </div>
@@ -1925,7 +1958,25 @@
         <div class="portfolio-cards-grid">
           
           <!-- Project 01 -->
-          <article class="portfolio-card-item">
+          <article class="portfolio-card-item case-card-3d">
+            <div class="mockup-3d-stage" aria-hidden="true">
+              <div class="mockup-3d-float-badge badge-purple">4.2x ROAS • 2,800+ Leads</div>
+              <div class="phone-3d-frame">
+                <div class="phone-3d-notch"></div>
+                <div class="phone-3d-screen">
+                  <div class="mock-app-bar mock-bar-wa">
+                    <span class="mock-dot"></span>
+                    <span>OMR Villa Concierge ✓</span>
+                  </div>
+                  <div class="mock-chat-msg mock-msg-in">Send 4BHK Villa floor plan &amp; price</div>
+                  <div class="mock-chat-msg mock-msg-out">Floor Plan PDF sent! Site visit slot: Sat 11 AM.</div>
+                  <div class="mock-kpi-strip">
+                    <span>CRM Sync: 1.2s</span>
+                    <span>Reply: 78% Faster</span>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div>
               <div class="portfolio-card-head">
                 <span class="portfolio-industry-tag">Real Estate &amp; Construction</span>
@@ -1956,10 +2007,30 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
+            <button type="button" class="case-inspect-btn" data-open-lightbox="svc-realestate">
+              <span>Inspect Creative Specs &amp; Metrics</span>
+              <span aria-hidden="true">↗</span>
+            </button>
           </article>
 
           <!-- Project 02 -->
-          <article class="portfolio-card-item">
+          <article class="portfolio-card-item case-card-3d">
+            <div class="mockup-3d-stage" aria-hidden="true">
+              <div class="mockup-3d-float-badge badge-cyan">+180% Patient Inquiries</div>
+              <div class="tablet-3d-frame">
+                <div class="tablet-3d-screen">
+                  <div class="mock-ad-header">
+                    <span>Google Local 3-Pack</span>
+                    <span class="mock-live-chip">#1 Map Rank</span>
+                  </div>
+                  <div class="mock-ad-preview">
+                    <div class="mock-ad-thumb">Multi-Speciality Clinic</div>
+                    <div class="mock-ad-cta">40+ Keywords Top 1 →</div>
+                  </div>
+                  <div class="mock-crm-sync">✓ 92% Show-up via WhatsApp reminders</div>
+                </div>
+              </div>
+            </div>
             <div>
               <div class="portfolio-card-head">
                 <span class="portfolio-industry-tag">Healthcare &amp; Diagnostics</span>
@@ -1990,10 +2061,31 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
+            <button type="button" class="case-inspect-btn" data-open-lightbox="svc-healthcare">
+              <span>Inspect Creative Specs &amp; Metrics</span>
+              <span aria-hidden="true">↗</span>
+            </button>
           </article>
 
           <!-- Project 03 -->
-          <article class="portfolio-card-item">
+          <article class="portfolio-card-item case-card-3d">
+            <div class="mockup-3d-stage" aria-hidden="true">
+              <div class="mockup-3d-float-badge badge-emerald">28.4% Cart Recovery</div>
+              <div class="phone-3d-frame">
+                <div class="phone-3d-notch"></div>
+                <div class="phone-3d-screen">
+                  <div class="mock-app-bar mock-bar-meta">
+                    <span class="mock-dot"></span>
+                    <span>D2C Cart Recovery</span>
+                  </div>
+                  <div class="mock-chat-msg mock-msg-out">Your eco bundle is saved! Tap for 10% instant checkout.</div>
+                  <div class="mock-kpi-strip">
+                    <span>3.8x ROAS</span>
+                    <span>40% Repeat</span>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div>
               <div class="portfolio-card-head">
                 <span class="portfolio-industry-tag">D2C E-commerce</span>
@@ -2024,10 +2116,33 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
+            <button type="button" class="case-inspect-btn" data-open-lightbox="svc-d2c">
+              <span>Inspect Creative Specs &amp; Metrics</span>
+              <span aria-hidden="true">↗</span>
+            </button>
           </article>
 
           <!-- Project 04 -->
-          <article class="portfolio-card-item">
+          <article class="portfolio-card-item case-card-3d">
+            <div class="mockup-3d-stage" aria-hidden="true">
+              <div class="mockup-3d-float-badge badge-cyan">+240% Inbound RFPs</div>
+              <div class="browser-3d-frame">
+                <div class="browser-3d-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-3d-screen">
+                  <div class="mock-serp-row">
+                    <span class="mock-rank-pill">B2B</span>
+                    <span class="mock-serp-title">Precision Spec Portal</span>
+                  </div>
+                  <div class="mock-serp-url">Auto-Routed to HubSpot CRM</div>
+                  <div class="mock-rfq-bar">
+                    <span>Manual Entry</span>
+                    <span class="mock-rfq-val">0% • Automated</span>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div>
               <div class="portfolio-card-head">
                 <span class="portfolio-industry-tag">B2B &amp; Industrial</span>
@@ -2058,6 +2173,10 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
+            <button type="button" class="case-inspect-btn" data-open-lightbox="svc-b2b">
+              <span>Inspect Creative Specs &amp; Metrics</span>
+              <span aria-hidden="true">↗</span>
+            </button>
           </article>
 
         </div>
@@ -2252,6 +2371,7 @@
       <div class="container">
         
         <div class="conversion-cta-card">
+          <canvas id="cta3dCanvas" class="cta-3d-canvas" aria-hidden="true"></canvas>
           <div class="cta-inner-grid">
             
             <!-- Left Info Column -->
@@ -2567,6 +2687,14 @@
               <input type="checkbox" name="services" value="Google Ads">
               <span>📈 Google Ads (PPC)</span>
             </label>
+            <label class="custom-checkbox-pill">
+              <input type="checkbox" name="services" value="Social Media Marketing">
+              <span>📣 Social Media Marketing</span>
+            </label>
+            <label class="custom-checkbox-pill">
+              <input type="checkbox" name="services" value="Creative Design">
+              <span>🎬 Creative Design &amp; Video</span>
+            </label>
           </div>
         </div>
 
@@ -2630,6 +2758,37 @@
   </aside>
 
   <!-- Interactive JavaScript Engine -->
-  <script src="script.js?v=3"></script>
+  <!-- Native Portfolio Spec Lightbox Dialog -->
+  <dialog id="portfolioLightbox" class="portfolio-lightbox-dialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-head">
+        <div>
+          <span class="lightbox-tag" id="lightboxIndustry">CASE STUDY</span>
+          <h1 class="lightbox-title" id="lightboxTitle">Campaign Specs</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close-btn" aria-label="Close case study specs" autofocus>✕</button>
+        </form>
+      </div>
+      <p class="lightbox-summary" id="lightboxSummary"></p>
+      <div class="lightbox-specs-grid" id="lightboxSpecsGrid"></div>
+      <div class="lightbox-metrics-row" id="lightboxMetricsRow"></div>
+      <div class="lightbox-actions">
+        <a href="#consultation" class="btn btn-primary open-consultation-btn" id="lightboxCtaBtn">
+          <span>Build a Similar System</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <form method="dialog">
+          <button type="submit" class="btn btn-secondary">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3D & Scroll Animation Engines + Interactive Script -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="script.js?v=4"></script>
 </body>
 </html>
