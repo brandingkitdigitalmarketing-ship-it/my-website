@@ -1254,15 +1254,14 @@ function initSpatialBackgroundCanvas() {
 }
 
 /* ==========================================================================
-   18. HERO "MODULAR BRAND KIT" INTERACTIVE 3D STAGE
+   18. HERO 3D BRAND KIT STAGE (Cursor Parallax Tilt)
    ========================================================================== */
 function initModularBrandKit() {
   const stage = document.getElementById('modularBrandKitStage');
-  const canvas = document.getElementById('heroBrandKitCanvas');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isDesktop = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches;
 
-  // Cursor parallax tilt (±12°) only on desktop fine-pointer devices
+  // Cursor parallax tilt (±10°) only on desktop fine-pointer devices
   if (stage && isDesktop && !prefersReduced) {
     let rafId = null;
     stage.addEventListener('pointermove', (e) => {
@@ -1270,8 +1269,8 @@ function initModularBrandKit() {
       const r = stage.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
-      const ry = (nx * 24).toFixed(2); // ±12°
-      const rx = (-ny * 24).toFixed(2);
+      const ry = (nx * 20).toFixed(2);
+      const rx = (-ny * 20).toFixed(2);
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         stage.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg)`;
@@ -1282,142 +1281,6 @@ function initModularBrandKit() {
       stage.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
     });
   }
-
-  if (!canvas || typeof window.THREE === 'undefined' || prefersReduced) return;
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  } catch (err) {
-    return;
-  }
-
-  const THREE = window.THREE;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
-  camera.position.set(0, 1.35, 5.2);
-  camera.lookAt(0, 0.15, 0);
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  const resizeKit = () => {
-    const wrap = canvas.parentElement;
-    if (!wrap) return;
-    const w = wrap.clientWidth || 360;
-    const h = wrap.clientHeight || 310;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
-  };
-  resizeKit();
-  window.addEventListener('resize', resizeKit, { passive: true });
-
-  scene.add(new THREE.AmbientLight(0x93c5fd, 1.0));
-  const topLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
-  topLight.position.set(4, 6, 5);
-  scene.add(topLight);
-  const sideLight = new THREE.DirectionalLight(0xa855f7, 1.8);
-  sideLight.position.set(-5, 2, 4);
-  scene.add(sideLight);
-
-  const kitGroup = new THREE.Group();
-  scene.add(kitGroup);
-
-  // Matte-textured Modular Brand Kit Base Box
-  const matteMat = new THREE.MeshStandardMaterial({
-    color: 0x0f172a,
-    roughness: 0.72,
-    metalness: 0.28
-  });
-  const baseBox = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.9, 1.9), matteMat);
-  baseBox.position.y = -0.45;
-  kitGroup.add(baseBox);
-
-  // Glowing Bevel Trim around box opening
-  const rimMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(2.56, 0.07, 1.96),
-    new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x2563eb, emissiveIntensity: 0.8 })
-  );
-  rimMesh.position.y = 0.02;
-  kitGroup.add(rimMesh);
-
-  // Hinged / Levitating Lid (angled open at back)
-  const lidGroup = new THREE.Group();
-  lidGroup.position.set(0, 0.08, -0.95);
-  lidGroup.rotation.x = -0.78;
-  const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(2.54, 0.14, 1.94), matteMat);
-  lidMesh.position.set(0, 0, 0.95);
-  lidGroup.add(lidMesh);
-  kitGroup.add(lidGroup);
-
-  // 3 Glowing Geometric Primitives emerging from the Brand Kit
-  const primitives = {
-    strategy: new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.46, 0),
-      new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 0.65, roughness: 0.2, metalness: 0.4 })
-    ),
-    ads: new THREE.Mesh(
-      new THREE.TorusGeometry(0.36, 0.14, 16, 36),
-      new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x2563eb, emissiveIntensity: 0.65, roughness: 0.25, metalness: 0.5 })
-    ),
-    identity: new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.44, 0),
-      new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7c3aed, emissiveIntensity: 0.65, roughness: 0.2, metalness: 0.45 })
-    )
-  };
-
-  primitives.strategy.position.set(-0.82, 0.65, 0.1);
-  primitives.ads.position.set(0, 0.82, 0.2);
-  primitives.identity.position.set(0.82, 0.65, 0.1);
-
-  Object.values(primitives).forEach(m => kitGroup.add(m));
-
-  let activeFocus = 'all';
-  const modBtns = document.querySelectorAll('.kit-mod-btn[data-kit-focus]');
-  modBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeFocus = btn.getAttribute('data-kit-focus') || 'all';
-      modBtns.forEach(b => b.classList.toggle('active', b === btn));
-    });
-  });
-
-  let kitVisible = true;
-  if ('IntersectionObserver' in window && stage) {
-    const obs = new IntersectionObserver((entries) => {
-      kitVisible = entries[0]?.isIntersecting ?? true;
-    }, { threshold: 0.05 });
-    obs.observe(stage);
-  }
-
-  const clock = new THREE.Clock();
-  let t = 0;
-  function animateKit() {
-    requestAnimationFrame(animateKit);
-    if (!kitVisible) return;
-
-    const dt = Math.min(clock.getDelta(), 0.05);
-    if (!window.__bk3dPaused) {
-      t += dt;
-      // Zero-gravity bobbing loop
-      kitGroup.position.y = Math.sin(t * 1.4) * 0.08;
-      kitGroup.rotation.y = Math.sin(t * 0.55) * 0.28;
-      lidGroup.rotation.x = -0.78 + Math.sin(t * 1.2) * 0.06;
-
-      Object.entries(primitives).forEach(([key, mesh], idx) => {
-        const isFocused = activeFocus === 'all' || activeFocus === key;
-        const targetY = (key === 'ads' ? 0.85 : 0.68) + Math.sin(t * 1.8 + idx * 1.7) * 0.1 + (activeFocus === key ? 0.35 : 0);
-        const targetScale = activeFocus === key ? 1.28 : (isFocused ? 1.0 : 0.72);
-        mesh.position.y += (targetY - mesh.position.y) * 0.08;
-        mesh.scale.x += (targetScale - mesh.scale.x) * 0.08;
-        mesh.scale.y = mesh.scale.x;
-        mesh.scale.z = mesh.scale.x;
-        mesh.rotation.y += dt * (activeFocus === key ? 1.9 : 0.9);
-        mesh.rotation.x += dt * 0.6;
-      });
-    }
-
-    renderer.render(scene, camera);
-  }
-  animateKit();
 }
 
 /* ==========================================================================
